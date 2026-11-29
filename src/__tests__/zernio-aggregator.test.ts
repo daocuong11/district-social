@@ -1385,7 +1385,7 @@ describe("degenerate inputs and non-ZernioError failures", () => {
     // take out connectedAccounts for every platform at once.
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => Promise.reject("socket hang up")),
+      vi.fn().mockRejectedValue("socket hang up"),
     );
     const status = await zernioAggregator.connectStatus("reddit");
     expect(status.connected).toBe(false);
